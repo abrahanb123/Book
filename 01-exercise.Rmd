@@ -1,0 +1,63 @@
+# exercise 1
+
+A partir del dataset df, el cual trata de los incendios forestales, realice las siguientes tareas:
+
+Filtrar los registros para incluir únicamente los incendios ocurridos en el estado de Idaho.
+Seleccionar únicamente las columnas YEAR_, CAUSE y TOTALACRES.
+Renombrar estas columnas con nombres más claros y descriptivos.
+Agrupar la información por CAUSE y YEAR_.
+Resumir el total de acres quemados para cada combinación de causa y año.
+Elaborar una visualización que muestre los resultados de manera clara.
+
+
+Datos 1
+```{r,include=FALSE}
+library(tidyverse)
+ library(readr)
+
+df <-read.csv("C:/Users/abrah/OneDrive - Universidad del Norte/Escritorio/codigo_202630/data/StudyArea.csv")
+
+```
+
+Ejercicio 1
+```{r}
+
+library(dplyr)
+library(ggplot2)
+
+df_idaho <- df %>%
+  filter(STATE == "Idaho")
+
+df_idaho <- df_idaho %>%
+  select(YEAR_, CAUSE, TOTALACRES)
+
+df_idaho <- df_idaho %>%
+  rename(
+    Año = YEAR_,
+    Causa = CAUSE,
+    Acres_quemados = TOTALACRES
+  )
+
+resumen <- df_idaho %>%
+  group_by(Causa, Año) %>%
+  summarise(
+    Total_acres_quemados = sum(Acres_quemados, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+print(resumen)
+
+ggplot(resumen, aes(x = Año,
+                    y = Total_acres_quemados,
+                    color = Causa,
+                    group = Causa)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  labs(
+    title = "Acres quemados por causa y año en Idaho",
+    x = "Año",
+    y = "Total de acres quemados",
+    color = "Causa"
+  ) +
+  theme_minimal()
+```

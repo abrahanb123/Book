@@ -1,0 +1,87 @@
+# exercise 2
+Trabajaremos con el conjunto de datos de 120 años de historia olímpica adquirido por Randi Griffin en Randi-Griffin y puesto a disposición en athlete_events.
+Su tarea consiste en identificar los cinco deportes más importantes según el mayor número de medallas otorgadas en el año 2016, y luego realizar el siguiente análisis:
+
+Genere una tabla que indique el número de medallas concedidas en cada uno de los cinco principales deportes en 2016.
+Elabore una tabla que muestre la distribución de la edad de los ganadores de medallas en los cinco principales deportes en 2016.
+Identifique qué equipos nacionales ganaron el mayor número de medallas en los cinco principales deportes en 2016.
+Presente un resumen de la tendencia del peso de los atletas masculinos y femeninos ganadores en los cinco principales deportes en 2016.
+
+Datos 2
+```{r ,include=FALSE}
+library(tidyverse)
+url <- "https://raw.githubusercontent.com/cdeoroaguado/Datos/refs/heads/main/dataviz/athlete_events.csv"
+
+df2 <- read.csv(url)
+```
+
+
+Ejercicio 2
+```{r}
+df2_2016 <- df2 %>%
+  filter(Year == 2016)
+
+top_5 <- df2_2016 %>%
+  filter(!is.na(Medal)) %>%
+  count(Sport, name = "Medallas") %>%
+  arrange(desc(Medallas)) %>%
+  slice_head(n = 5)
+
+top_5
+
+
+tabla_medallas <- df2_2016 %>%
+  filter(
+    !is.na(Medal),
+    Sport %in% top_5$Sport
+  ) %>%
+  count(Sport, name = "Numero_medallas") %>%
+  arrange(desc(Numero_medallas))
+
+tabla_medallas
+
+tabla_edad <- df2_2016 %>%
+  filter(
+    !is.na(Medal),
+    Sport %in% top_5$Sport,
+    !is.na(Age)
+  ) %>%
+  group_by(Sport) %>%
+  summarise(
+    Edad_minima = min(Age),
+    Edad_maxima = max(Age),
+    Edad_promedio = round(mean(Age), 2),
+    Mediana_edad = median(Age),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(Edad_promedio))
+
+tabla_edad
+
+tabla_equipos <- df2_2016 %>%
+  filter(
+    !is.na(Medal),
+    Sport %in% top_5$Sport
+  ) %>%
+  count(Team, NOC, name = "Numero_medallas") %>%
+  arrange(desc(Numero_medallas))
+
+tabla_equipos
+
+tabla_peso <- df2_2016 %>%
+  filter(
+    !is.na(Medal),
+    Sport %in% top_5$Sport,
+    !is.na(Weight)
+  ) %>%
+  group_by(Sport, Sex) %>%
+  summarise(
+    Peso_minimo = min(Weight),
+    Peso_maximo = max(Weight),
+    Peso_promedio = round(mean(Weight), 2),
+    Mediana_peso = median(Weight),
+    .groups = "drop"
+  )
+
+tabla_peso
+```

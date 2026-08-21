@@ -1,0 +1,42 @@
+# Exercise 3
+
+Considere el conjunto de datos us_state_population.tsv ubicado en la carpeta de datos de Python de github. Repita el procedimiento planteado en cada ítem de esta sección para obtener el nuevo dataframe con las nuevas columnas Year y Population. Realice unión y separación utilizando las columnas State y Code.
+
+
+Datos 3
+```{r ,include=FALSE}
+library(tidyverse)
+df <- read.delim("C:/Users/abrah/Downloads/us_state_population.tsv")
+
+```
+
+
+Ejercicio 3
+```{r}
+
+
+df2 <- gather(
+  df,
+  "X2010", "X2011", "X2012", "X2013", "X2014",
+  "X2015", "X2016", "X2017", "X2018",
+  key = "Year",
+  value = "Population"
+)
+
+df3 <- unite(
+  df2,
+  State_Code,
+  State,
+  Code,
+  sep = "_"
+)
+
+df4 <- separate(
+  df3,
+  State_Code,
+  into = c("State", "Code"),
+  sep = "_"
+)
+
+head(df4)
+```

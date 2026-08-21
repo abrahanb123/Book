@@ -1,0 +1,29 @@
+# Exercise 4
+
+
+
+- Cree el histograma utilizando `ggplot()` con `geom_hist()` y un tamaño de la celda de 500. Los datos están claramente sesgados hacia el extremo inferior del número de acres quemados.
+
+
+Datos 4
+```{r}
+library(tidyverse)
+ library(readr)
+
+
+
+datos<- read.csv("C:/Users/abrah/OneDrive - Universidad del Norte/Escritorio/codigo_202630/data/StudyArea.csv")
+
+```
+
+Ejercicio 4
+```{r}
+
+datos %>%
+  select(ORGANIZATI, STATE, YEAR_, TOTALACRES, CAUSE) %>%
+  filter(TOTALACRES >= 1000) %>%
+  ggplot(aes(x = TOTALACRES)) + 
+  geom_histogram(binwidth = 500,fill='steelblue') +
+  labs(x = "Total Acres", y = "Número de incendios") +
+  theme_bw()
+```

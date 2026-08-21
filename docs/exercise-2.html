@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 3 exercise 2 | A Minimal Book Example</title>
+  <meta name="description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 3 exercise 2 | A Minimal Book Example" />
+  <meta property="og:type" content="book" />
+  
+  <meta property="og:description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  <meta name="github-repo" content="rstudio/bookdown-demo" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 3 exercise 2 | A Minimal Book Example" />
+  
+  <meta name="twitter:description" content="This is a minimal example of using the bookdown package to write a book. The output format for this example is bookdown::gitbook." />
+  
+
+<meta name="author" content="Yihui Xie" />
+
+
+<meta name="date" content="2026-08-21" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="exercise-1.html"/>
+<link rel="next" href="exercise-3.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">A Minimal Book Example</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Prerequisites</a></li>
+<li class="chapter" data-level="2" data-path="exercise-1.html"><a href="exercise-1.html"><i class="fa fa-check"></i><b>2</b> exercise 1</a></li>
+<li class="chapter" data-level="3" data-path="exercise-2.html"><a href="exercise-2.html"><i class="fa fa-check"></i><b>3</b> exercise 2</a></li>
+<li class="chapter" data-level="4" data-path="exercise-3.html"><a href="exercise-3.html"><i class="fa fa-check"></i><b>4</b> Exercise 3</a></li>
+<li class="chapter" data-level="5" data-path="exercise-4.html"><a href="exercise-4.html"><i class="fa fa-check"></i><b>5</b> Exercise 4</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">A Minimal Book Example</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="exercise-2" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">Chapter 3</span> exercise 2<a href="exercise-2.html#exercise-2" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Trabajaremos con el conjunto de datos de 120 años de historia olímpica adquirido por Randi Griffin en Randi-Griffin y puesto a disposición en athlete_events.
+Su tarea consiste en identificar los cinco deportes más importantes según el mayor número de medallas otorgadas en el año 2016, y luego realizar el siguiente análisis:</p>
+<p>Genere una tabla que indique el número de medallas concedidas en cada uno de los cinco principales deportes en 2016.
+Elabore una tabla que muestre la distribución de la edad de los ganadores de medallas en los cinco principales deportes en 2016.
+Identifique qué equipos nacionales ganaron el mayor número de medallas en los cinco principales deportes en 2016.
+Presente un resumen de la tendencia del peso de los atletas masculinos y femeninos ganadores en los cinco principales deportes en 2016.</p>
+<p>Datos 2</p>
+<p>Ejercicio 2</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="exercise-2.html#cb5-1" tabindex="-1"></a>df2_2016 <span class="ot">&lt;-</span> df2 <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="exercise-2.html#cb5-2" tabindex="-1"></a>  <span class="fu">filter</span>(Year <span class="sc">==</span> <span class="dv">2016</span>)</span>
+<span id="cb5-3"><a href="exercise-2.html#cb5-3" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="exercise-2.html#cb5-4" tabindex="-1"></a>top_5 <span class="ot">&lt;-</span> df2_2016 <span class="sc">%&gt;%</span></span>
+<span id="cb5-5"><a href="exercise-2.html#cb5-5" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Medal)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-6"><a href="exercise-2.html#cb5-6" tabindex="-1"></a>  <span class="fu">count</span>(Sport, <span class="at">name =</span> <span class="st">&quot;Medallas&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb5-7"><a href="exercise-2.html#cb5-7" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Medallas)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-8"><a href="exercise-2.html#cb5-8" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>)</span>
+<span id="cb5-9"><a href="exercise-2.html#cb5-9" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="exercise-2.html#cb5-10" tabindex="-1"></a>top_5</span></code></pre></div>
+<pre><code>##       Sport Medallas
+## 1 Athletics      192
+## 2  Swimming      191
+## 3    Rowing      144
+## 4  Football      106
+## 5    Hockey       99</code></pre>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="exercise-2.html#cb7-1" tabindex="-1"></a>tabla_medallas <span class="ot">&lt;-</span> df2_2016 <span class="sc">%&gt;%</span></span>
+<span id="cb7-2"><a href="exercise-2.html#cb7-2" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb7-3"><a href="exercise-2.html#cb7-3" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Medal),</span>
+<span id="cb7-4"><a href="exercise-2.html#cb7-4" tabindex="-1"></a>    Sport <span class="sc">%in%</span> top_5<span class="sc">$</span>Sport</span>
+<span id="cb7-5"><a href="exercise-2.html#cb7-5" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb7-6"><a href="exercise-2.html#cb7-6" tabindex="-1"></a>  <span class="fu">count</span>(Sport, <span class="at">name =</span> <span class="st">&quot;Numero_medallas&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb7-7"><a href="exercise-2.html#cb7-7" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Numero_medallas))</span>
+<span id="cb7-8"><a href="exercise-2.html#cb7-8" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="exercise-2.html#cb7-9" tabindex="-1"></a>tabla_medallas</span></code></pre></div>
+<pre><code>##       Sport Numero_medallas
+## 1 Athletics             192
+## 2  Swimming             191
+## 3    Rowing             144
+## 4  Football             106
+## 5    Hockey              99</code></pre>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="exercise-2.html#cb9-1" tabindex="-1"></a>tabla_edad <span class="ot">&lt;-</span> df2_2016 <span class="sc">%&gt;%</span></span>
+<span id="cb9-2"><a href="exercise-2.html#cb9-2" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb9-3"><a href="exercise-2.html#cb9-3" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Medal),</span>
+<span id="cb9-4"><a href="exercise-2.html#cb9-4" tabindex="-1"></a>    Sport <span class="sc">%in%</span> top_5<span class="sc">$</span>Sport,</span>
+<span id="cb9-5"><a href="exercise-2.html#cb9-5" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Age)</span>
+<span id="cb9-6"><a href="exercise-2.html#cb9-6" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-7"><a href="exercise-2.html#cb9-7" tabindex="-1"></a>  <span class="fu">group_by</span>(Sport) <span class="sc">%&gt;%</span></span>
+<span id="cb9-8"><a href="exercise-2.html#cb9-8" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb9-9"><a href="exercise-2.html#cb9-9" tabindex="-1"></a>    <span class="at">Edad_minima =</span> <span class="fu">min</span>(Age),</span>
+<span id="cb9-10"><a href="exercise-2.html#cb9-10" tabindex="-1"></a>    <span class="at">Edad_maxima =</span> <span class="fu">max</span>(Age),</span>
+<span id="cb9-11"><a href="exercise-2.html#cb9-11" tabindex="-1"></a>    <span class="at">Edad_promedio =</span> <span class="fu">round</span>(<span class="fu">mean</span>(Age), <span class="dv">2</span>),</span>
+<span id="cb9-12"><a href="exercise-2.html#cb9-12" tabindex="-1"></a>    <span class="at">Mediana_edad =</span> <span class="fu">median</span>(Age),</span>
+<span id="cb9-13"><a href="exercise-2.html#cb9-13" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb9-14"><a href="exercise-2.html#cb9-14" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb9-15"><a href="exercise-2.html#cb9-15" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Edad_promedio))</span>
+<span id="cb9-16"><a href="exercise-2.html#cb9-16" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="exercise-2.html#cb9-17" tabindex="-1"></a>tabla_edad</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 5
+##   Sport     Edad_minima Edad_maxima Edad_promedio Mediana_edad
+##   &lt;chr&gt;           &lt;int&gt;       &lt;int&gt;         &lt;dbl&gt;        &lt;dbl&gt;
+## 1 Rowing             20          40          28.1           28
+## 2 Athletics          19          40          26.4           26
+## 3 Hockey             19          37          26.4           27
+## 4 Football           17          34          24.1           23
+## 5 Swimming           16          36          23.2           22</code></pre>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="exercise-2.html#cb11-1" tabindex="-1"></a>tabla_equipos <span class="ot">&lt;-</span> df2_2016 <span class="sc">%&gt;%</span></span>
+<span id="cb11-2"><a href="exercise-2.html#cb11-2" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb11-3"><a href="exercise-2.html#cb11-3" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Medal),</span>
+<span id="cb11-4"><a href="exercise-2.html#cb11-4" tabindex="-1"></a>    Sport <span class="sc">%in%</span> top_5<span class="sc">$</span>Sport</span>
+<span id="cb11-5"><a href="exercise-2.html#cb11-5" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb11-6"><a href="exercise-2.html#cb11-6" tabindex="-1"></a>  <span class="fu">count</span>(Team, NOC, <span class="at">name =</span> <span class="st">&quot;Numero_medallas&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb11-7"><a href="exercise-2.html#cb11-7" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Numero_medallas))</span>
+<span id="cb11-8"><a href="exercise-2.html#cb11-8" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="exercise-2.html#cb11-9" tabindex="-1"></a>tabla_equipos</span></code></pre></div>
+<pre><code>##                   Team NOC Numero_medallas
+## 1        United States USA             127
+## 2              Germany GER              88
+## 3        Great Britain GBR              69
+## 4               Canada CAN              45
+## 5            Australia AUS              43
+## 6          Netherlands NED              34
+## 7              Jamaica JAM              30
+## 8               Sweden SWE              21
+## 9               France FRA              20
+## 10              Brazil BRA              19
+## 11           Argentina ARG              18
+## 12             Belgium BEL              18
+## 13             Nigeria NGR              18
+## 14               China CHN              15
+## 15               Japan JPN              15
+## 16               Kenya KEN              13
+## 17             Denmark DEN              12
+## 18               Italy ITA              10
+## 19         New Zealand NZL               9
+## 20              Poland POL               9
+## 21             Romania ROU               9
+## 22        South Africa RSA               9
+## 23            Ethiopia ETH               8
+## 24             Hungary HUN               8
+## 25             Bahamas BAH               6
+## 26             Croatia CRO               6
+## 27             Estonia EST               4
+## 28           Lithuania LTU               4
+## 29              Norway NOR               4
+## 30              Russia RUS               4
+## 31               Spain ESP               4
+## 32         Switzerland SUI               4
+## 33             Algeria ALG               2
+## 34             Bahrain BRN               2
+## 35             Belarus BLR               2
+## 36      Czech Republic CZE               2
+## 37              Greece GRE               2
+## 38             Ireland IRL               2
+## 39          Kazakhstan KAZ               2
+## 40            Bulgaria BUL               1
+## 41             Burundi BDI               1
+## 42            Colombia COL               1
+## 43                Cuba CUB               1
+## 44             Grenada GRN               1
+## 45              Mexico MEX               1
+## 46               Qatar QAT               1
+## 47              Serbia SRB               1
+## 48           Singapore SGP               1
+## 49            Slovakia SVK               1
+## 50          Tajikistan TJK               1
+## 51 Trinidad and Tobago TTO               1
+## 52              Turkey TUR               1
+## 53             Ukraine UKR               1
+## 54           Venezuela VEN               1</code></pre>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="exercise-2.html#cb13-1" tabindex="-1"></a>tabla_peso <span class="ot">&lt;-</span> df2_2016 <span class="sc">%&gt;%</span></span>
+<span id="cb13-2"><a href="exercise-2.html#cb13-2" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb13-3"><a href="exercise-2.html#cb13-3" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Medal),</span>
+<span id="cb13-4"><a href="exercise-2.html#cb13-4" tabindex="-1"></a>    Sport <span class="sc">%in%</span> top_5<span class="sc">$</span>Sport,</span>
+<span id="cb13-5"><a href="exercise-2.html#cb13-5" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Weight)</span>
+<span id="cb13-6"><a href="exercise-2.html#cb13-6" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb13-7"><a href="exercise-2.html#cb13-7" tabindex="-1"></a>  <span class="fu">group_by</span>(Sport, Sex) <span class="sc">%&gt;%</span></span>
+<span id="cb13-8"><a href="exercise-2.html#cb13-8" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb13-9"><a href="exercise-2.html#cb13-9" tabindex="-1"></a>    <span class="at">Peso_minimo =</span> <span class="fu">min</span>(Weight),</span>
+<span id="cb13-10"><a href="exercise-2.html#cb13-10" tabindex="-1"></a>    <span class="at">Peso_maximo =</span> <span class="fu">max</span>(Weight),</span>
+<span id="cb13-11"><a href="exercise-2.html#cb13-11" tabindex="-1"></a>    <span class="at">Peso_promedio =</span> <span class="fu">round</span>(<span class="fu">mean</span>(Weight), <span class="dv">2</span>),</span>
+<span id="cb13-12"><a href="exercise-2.html#cb13-12" tabindex="-1"></a>    <span class="at">Mediana_peso =</span> <span class="fu">median</span>(Weight),</span>
+<span id="cb13-13"><a href="exercise-2.html#cb13-13" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
+<span id="cb13-14"><a href="exercise-2.html#cb13-14" tabindex="-1"></a>  )</span>
+<span id="cb13-15"><a href="exercise-2.html#cb13-15" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="exercise-2.html#cb13-16" tabindex="-1"></a>tabla_peso</span></code></pre></div>
+<pre><code>## # A tibble: 10 × 6
+##    Sport     Sex   Peso_minimo Peso_maximo Peso_promedio Mediana_peso
+##    &lt;chr&gt;     &lt;chr&gt;       &lt;dbl&gt;       &lt;dbl&gt;         &lt;dbl&gt;        &lt;dbl&gt;
+##  1 Athletics F              40         136          62.6         59  
+##  2 Athletics M              47         134          79.1         75.5
+##  3 Football  F              52          75          63.0         63  
+##  4 Football  M              51          95          75.7         76  
+##  5 Hockey    F              54          74          63.1         63  
+##  6 Hockey    M              64          95          78.4         77  
+##  7 Rowing    F              50          86          71.8         73.5
+##  8 Rowing    M              55         110          88.8         93  
+##  9 Swimming  F              52          85          66.2         66  
+## 10 Swimming  M              59         100          83.4         85</code></pre>
+
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="exercise-1.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="exercise-3.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/rstudio/bookdown-demo/edit/master/02-exercise.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["bookdown-demo.pdf", "bookdown-demo.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
